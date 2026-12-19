@@ -4,5 +4,10 @@
   "packageManager": "pnpm@10.28.2",
   "workspaces": [
     "packages/*"
-  ]
+  ],
+  "pnpm": {
+    "overrides": {
+      "minimatch": ">=11.0.8"
+    }
+  }
 }
