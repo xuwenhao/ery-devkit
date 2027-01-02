@@ -97,7 +97,7 @@ export function aggregateResults(input: { view: View; results: CollectionResult[
   };
 }
 
-export function emptyTotals(): TokenTotals {
+function emptyTotals(): TokenTotals {
   return { ...ZERO_TOTALS };
 }
 

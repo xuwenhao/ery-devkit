@@ -1,4 +1,4 @@
-import type { AggregateReport, AgentBreakdown, PeriodBreakdown, TokenTotals, View } from "./types.js";
+import type { AggregateReport, AgentBreakdown, TokenTotals, View } from "./types.js";
 
 type Align = "left" | "right";
 
@@ -42,10 +42,9 @@ export function formatTextReport(report: AggregateReport, options: FormatOptions
 
 function renderUsageTable(report: AggregateReport, view: View, hasCost: boolean, showModels: boolean): string {
   const rows: string[][] = [];
-  const breakdowns = report.breakdowns.length > 0 ? report.breakdowns : fallbackBreakdowns(report);
 
-  for (const breakdown of breakdowns) {
-    rows.push(usageRow(periodLabel(breakdown.period), "All", "", breakdown.totals, hasCost, showModels));
+  for (const breakdown of report.breakdowns) {
+    rows.push(usageRow(breakdown.period, "All", "", breakdown.totals, hasCost, showModels));
     for (const agent of breakdown.agents) {
       rows.push(usageRow("", `- ${agentLabel(agent.agent)}`, formatModels(agent), agent.totals, hasCost, showModels));
     }
@@ -92,14 +91,6 @@ function usageRow(period: string, agent: string, models: string, total: TokenTot
     row.push(formatCurrency(total.costUSD ?? 0));
   }
   return row;
-}
-
-function fallbackBreakdowns(report: AggregateReport): PeriodBreakdown[] {
-  return report.periods.map((period) => ({
-    period: period.period,
-    totals: period,
-    agents: []
-  }));
 }
 
 function formatModels(agent: AgentBreakdown): string {
@@ -193,10 +184,6 @@ function center(value: string, width: number): string {
 
 function firstColumn(view: View): string {
   return view === "daily" ? "Date" : view === "weekly" ? "Week" : view === "monthly" ? "Month" : "Session";
-}
-
-function periodLabel(period: string): string {
-  return period;
 }
 
 function agentLabel(agent: string): string {
