@@ -173,7 +173,7 @@ Usage: $(basename "$0") [--profile <name>] <command> [options]
 Connect to a remote devcontainer with session management.
 
 Commands:
-  ssh [host] [options]        SSH to a host shell (default: ai-series)
+  ssh [host]                  SSH to a host shell (default: ai-series)
   codex [--host <host>] [path]
                               Attach Codex in a persistent host session
   claude [--host <host>] [path]
@@ -245,9 +245,6 @@ cmd_ssh() {
 
     while [[ $# -gt 0 ]]; do
         case "$1" in
-            --no-persist)
-                shift
-                ;;
             -h|--help)
                 cat <<EOF
 Usage: $(basename "$0") ssh [host]
@@ -961,8 +958,6 @@ cmd_list() {
         warn "Current directory does not match any profile."
     fi
 }
-
-# ── init ─────────────────────────────────────────────────────────────
 
 # ── scaffold ────────────────────────────────────────────────────────
 

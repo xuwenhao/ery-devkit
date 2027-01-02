@@ -61,7 +61,7 @@ Run `dev list` to see all profiles and which one would be auto-selected in the c
 dev [--profile <name>] <command> [options]
 
 Commands:
-  ssh [host] [options]        SSH to a host shell (default: ai-series)
+  ssh [host]                  SSH to a host shell (default: ai-series)
   codex [--host <host>] [path]
                               Attach Codex in a persistent host session
   claude [--host <host>] [path]
